@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LuxPark</title>
+  <meta name="description" content="Find free parking and EV charging spaces in Luxembourg City.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#parking" aria-label="LuxPark home">
+        <span class="psign" aria-hidden="true">P</span>
+        <span class="brand-t">LuxPark<small>Luxembourg City</small></span>
+      </a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#parking" data-tab="parking">Parking</a>
+        <a href="#coupons" data-tab="coupons">Deals <span id="couponCount" class="badge" hidden></span></a>
+      </nav>
+      <button id="themeBtn" class="icon-btn" type="button" data-action="theme" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- PARKING VIEW -->
+    <section id="view-parking" aria-labelledby="h-parking">
+      <div class="intro">
+        <h1 id="h-parking">Find a space in Luxembourg City</h1>
+        <p class="demo-note" id="demoNote" hidden>Demo data: occupancy is simulated and refreshes every few seconds.</p>
+      </div>
+
+      <div class="panel">
+        <div class="seg" role="radiogroup" aria-label="Vehicle type">
+          <button type="button" role="radio" aria-checked="true" data-action="vehicle" data-v="all">All</button>
+          <button type="button" role="radio" aria-checked="false" data-action="vehicle" data-v="ev">Electric (EV)</button>
+          <button type="button" role="radio" aria-checked="false" data-action="vehicle" data-v="ice">Petrol / Diesel</button>
+        </div>
+
+        <div class="search-row">
+          <label class="field grow" for="q">
+            <span class="lbl">Search</span>
+            <input id="q" type="search" placeholder="Car park or street" autocomplete="off">
+          </label>
+          <label class="field" for="sort">
+            <span class="lbl">Sort by</span>
+            <select id="sort">
+              <option value="free">Most free spaces</option>
+              <option value="price">Lowest price per hour</option>
+              <option value="near">Closest to the centre</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="chips" id="districts" role="group" aria-label="Area"></div>
+        <div class="chips" id="features" role="group" aria-label="Filters"></div>
+      </div>
+
+      <div class="result-bar">
+        <p id="count" role="status" aria-live="polite">Loading…</p>
+        <p id="updated" class="muted"></p>
+      </div>
+
+      <div id="list" class="grid"></div>
+    </section>
+
+    <!-- COUPONS VIEW -->
+    <section id="view-coupons" aria-labelledby="h-coupons" hidden>
+      <div class="intro">
+        <h1 id="h-coupons">Coupons &amp; Deals</h1>
+        <p class="muted">Codes for partner car parks and nearby shops. Tap a code to copy it.</p>
+      </div>
+
+      <div class="sim panel" aria-labelledby="h-sim">
+        <h2 id="h-sim">Savings calculator</h2>
+        <div class="sim-grid">
+          <label class="field" for="simP"><span class="lbl">Car park</span><select id="simP"></select></label>
+          <label class="field" for="simC"><span class="lbl">Coupon</span><select id="simC"></select></label>
+          <label class="field" for="simH"><span class="lbl">Parking time: <output id="simHOut" for="simH">3 h</output></span>
+            <input id="simH" type="range" min="1" max="8" step="1" value="3"></label>
+        </div>
+        <div id="simResult" class="sim-result" aria-live="polite"></div>
+      </div>
+
+      <div id="couponList" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>LuxPark is a front-end portfolio project. Car park names and streets are real; figures are demo data.</p>
+  </footer>
+
+  <dialog id="dlg" aria-labelledby="dlgTitle">
+    <div class="dlg-in">
+      <div class="dlg-head">
+        <h2 id="dlgTitle"></h2>
+        <button type="button" class="icon-btn" data-action="close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div id="dlgBody"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
